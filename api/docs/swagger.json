@@ -1,0 +1,127 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "Go Fiber backend API for searching Uzbekistan Railways trains with automatic CSRF handling.",
+        "title": "UzRailpass Proxy API",
+        "contact": {},
+        "version": "1.0"
+    },
+    "basePath": "/",
+    "paths": {
+        "/api/trains/search": {
+            "post": {
+                "description": "Proxies train search requests to UzRailpass with automatic CSRF token management",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "trains"
+                ],
+                "summary": "Search available trains",
+                "parameters": [
+                    {
+                        "description": "Train search payload",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/main.Payload"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "502": {
+                        "description": "Bad Gateway",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/health": {
+            "get": {
+                "description": "Returns service health status",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "system"
+                ],
+                "summary": "Health check",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "main.Direction": {
+            "type": "object",
+            "properties": {
+                "arvStationCode": {
+                    "type": "string",
+                    "example": "2900000"
+                },
+                "date": {
+                    "type": "string",
+                    "example": "2026-12-22"
+                },
+                "depStationCode": {
+                    "type": "string",
+                    "example": "2900700"
+                }
+            }
+        },
+        "main.Directions": {
+            "type": "object",
+            "properties": {
+                "forward": {
+                    "$ref": "#/definitions/main.Direction"
+                }
+            }
+        },
+        "main.Payload": {
+            "type": "object",
+            "properties": {
+                "directions": {
+                    "$ref": "#/definitions/main.Directions"
+                },
+                "routeType": {
+                    "type": "string",
+                    "example": "INTERCITY"
+                }
+            }
+        }
+    }
+}
